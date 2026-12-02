@@ -3,7 +3,7 @@
  *
  * 決めごと（これ以外の値は使わない）
  *   余白        4 / 8 / 16 / 24 / 32 / 48 / 64 px
- *   文字サイズ  12 / 14 / 16 / 24 / 40 px
+ *   文字サイズ  12 / 14 / 16 / 24 / 56 px（56px は質問文だけ）
  *   太さ        400（本文） / 500（質問文） / 700（強調）
  *   書体        Zen Kaku Gothic New の1書体。数字は等幅
  *   角丸        カード 8px、操作部品 4px
@@ -44,7 +44,7 @@ body.solo .stage{margin:16px;padding:64px 32px;border-radius:8px;background:#C9C
 body.solo.t-night .stage{background:#3A3E44;}
 
 .card{
-  width:min(1120px,100%);
+  width:min(1280px,100%);
   background:var(--card-bg);color:var(--card-ink);
   border:1px solid rgba(0,0,0,.08);border-radius:8px;box-shadow:var(--shadow);
   padding:48px 64px;
@@ -59,19 +59,11 @@ body.solo.t-night .stage{background:#3A3E44;}
 .head .src{color:var(--card-sub);padding-left:24px;border-left:1px solid var(--card-line);}
 .head .badge{color:var(--card-ac);font-weight:700;margin-left:auto;}
 
-.q{margin:24px 0 0;font-size:40px;font-weight:500;line-height:1.5;letter-spacing:.02em;
+.q{margin:24px 0 0;font-size:56px;font-weight:500;line-height:1.4;letter-spacing:.02em;
   color:var(--card-ink);word-break:auto-phrase;text-wrap:pretty;}
 .q.rolling{color:var(--card-sub);}
 .q.idle{font-size:24px;font-weight:400;line-height:1.7;color:var(--card-sub);}
 
-.guide{list-style:none;margin:32px 0 0;padding:24px 0 0;border-top:1px solid var(--card-line);
-  display:flex;flex-wrap:wrap;gap:8px 32px;font-size:24px;line-height:1.5;color:var(--card-ink);}
-.guide li{display:flex;align-items:baseline;gap:8px;}
-.guide b{font-weight:700;color:var(--card-ac);font-variant-numeric:tabular-nums;}
-
-.dig{margin:32px 0 0;padding-top:24px;border-top:1px solid var(--card-line);}
-.dig span{display:block;font-size:16px;letter-spacing:.04em;color:var(--card-sub);}
-.dig p{margin:8px 0 0;font-size:24px;line-height:1.7;letter-spacing:.02em;color:var(--card-ink);word-break:auto-phrase;}
 
 .footline{margin-top:32px;font-size:14px;letter-spacing:.04em;color:var(--card-sub);text-align:right;}
 .footline:empty{display:none;}
@@ -80,7 +72,7 @@ body.solo.t-night .stage{background:#3A3E44;}
   .stage,body.solo .stage{padding:16px;}
   .card{padding:24px;}
   .q{font-size:24px;}
-  .q.idle,.guide,.dig p{font-size:16px;}
+  .q.idle{font-size:16px;}
   .head{font-size:14px;}
 }
 @media (prefers-reduced-motion:reduce){ .card{transition:none;transform:none;} }
@@ -91,10 +83,10 @@ body.solo.t-night .stage{background:#3A3E44;}
 /* ============ レトロテーマ（90年代の窓） ============
  * 決めごと（このテーマだけ）
  *   面の色      窓 #C0C0C0、中身 #FFFFFF、文字 #000000
- *   強い色      紺 #000080 の1色。タイトルバー、★予想、手順の番号に使う
+ *   強い色      紺 #000080 の1色。タイトルバーと★予想に使う
  *   立体の縁    明 #FFFFFF / #DFDFDF、暗 #808080 / #0A0A0A。配信の縮小でも見えるよう 2px 単位
  *   書体        DotGothic16 の1書体（ドット文字）
- *   文字サイズ  16 / 24 / 40 px（共通の段階から）
+ *   文字サイズ  16 / 24 / 56 px（共通の段階から）
  *   影・角丸    使わない（立体は縁の明暗だけで出す）
  */
 body.t-retro{
@@ -126,18 +118,11 @@ body.t-retro{
 
 .t-retro .menubar{display:flex;gap:24px;padding:8px 16px;font-size:16px;line-height:1.5;color:#000;}
 
-.t-retro .winbody{background:#fff;box-shadow:var(--sunken);padding:32px 48px;min-height:320px;}
+.t-retro .winbody{background:#fff;box-shadow:var(--sunken);padding:48px;min-height:256px;display:flex;flex-direction:column;justify-content:center;}
 .t-retro .head{display:none;}
-.t-retro .q{margin:0;font-family:var(--retro);font-weight:400;font-size:40px;line-height:1.5;letter-spacing:.02em;color:#000;}
+.t-retro .q{margin:0;font-family:var(--retro);font-weight:400;font-size:56px;line-height:1.4;letter-spacing:.02em;color:#000;}
 .t-retro .q.rolling{color:var(--w-shade);}
 .t-retro .q.idle{font-size:24px;line-height:1.7;color:#000;}
-.t-retro .guide{border-top:2px solid var(--w-shade);box-shadow:0 2px 0 var(--w-hi) inset;margin-top:32px;padding-top:24px;
-  font-size:24px;color:#000;}
-.t-retro .guide b{font-weight:400;color:#fff;background:var(--w-title);padding:0 8px;}
-.t-retro .dig{position:relative;margin:48px 0 0;padding:32px 24px 24px;border:none;
-  box-shadow:inset 2px 2px var(--w-shade),inset -2px -2px var(--w-hi),inset 4px 4px var(--w-hi),inset -4px -4px var(--w-shade);}
-.t-retro .dig span{position:absolute;top:-16px;left:16px;padding:0 8px;background:#fff;font-size:24px;letter-spacing:0;color:#000;}
-.t-retro .dig p{margin:0;font-size:24px;color:#000;}
 .t-retro .footline{color:var(--w-shade);font-size:16px;}
 
 .t-retro .statusbar{display:flex;gap:4px;margin-top:4px;font-size:16px;line-height:1.5;color:#000;}
@@ -154,7 +139,6 @@ body.solo.t-retro .stage{background:#008080;border-radius:0;}
   .t-retro .wbtn::before,.t-retro .wbtn::after{transform:scale(.6);}
   .t-retro .menubar{display:none;}
   .t-retro .q{font-size:24px;}
-  .t-retro .guide,.t-retro .dig p,.t-retro .dig span{font-size:16px;}
   .t-retro .pane-fmt,.t-retro .pane-left{width:auto;}
 }
 
@@ -181,6 +165,7 @@ body.control .ctl{max-width:none;padding:0;}
 .now{background:var(--ui-face);border-radius:4px;padding:16px;margin-bottom:16px;min-height:96px;}
 .now .nmeta{font-size:12px;color:var(--ui-sub);letter-spacing:.04em;font-variant-numeric:tabular-nums;}
 .now .ntext{margin-top:8px;font-size:16px;line-height:1.7;}
+.now .nnote{margin-top:8px;padding-top:8px;border-top:1px solid var(--ui-line);font-size:12px;color:var(--ui-sub);}
 .now .nempty{margin:0;font-size:14px;color:var(--ui-sub);}
 
 .big{display:block;width:100%;background:var(--ui-ac);color:#fff;border:none;
@@ -188,8 +173,7 @@ body.control .ctl{max-width:none;padding:0;}
 .big:hover{background:var(--ui-ac-hover);}
 .big:disabled{background:var(--ui-face);color:var(--ui-sub);cursor:not-allowed;}
 
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
-body.solo .grid{grid-template-columns:repeat(4,1fr);}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;}
 .sub{background:transparent;color:var(--ui-ink);border:1px solid var(--ui-line);font-size:14px;padding:8px;}
 .sub:hover{border-color:var(--ui-sub);}
 .sub.live{background:var(--ui-ink);color:var(--ui-bg);border-color:var(--ui-ink);}

@@ -265,22 +265,6 @@
       if (it.p) chip("badge", "★予想");
       qEl.className = "q"; qEl.textContent = it.q;
       extra.textContent = "";
-      if (it.p) {
-        var g = el("ol", "guide");
-        [["1", "相手が予想を言う"], ["2", "本人が答える"], ["3", "そう予想した理由を話す"]].forEach(function (x) {
-          var li = el("li");
-          li.appendChild(el("b", "", x[0]));
-          li.appendChild(el("span", "", x[1]));
-          g.appendChild(li);
-        });
-        extra.appendChild(g);
-      }
-      if (st.dig && it.d) {
-        var d = el("div", "dig");
-        d.appendChild(el("span", "", "深掘り"));
-        d.appendChild(el("p", "", it.d));
-        extra.appendChild(d);
-      }
     }
     function roll(st) {
       var me = ++token, t0 = performance.now(), dur = 1750, last = -1;
@@ -339,7 +323,6 @@
       '<div class="now" id="now"></div>' +
       '<button class="big" id="spin">引く</button>' +
       '<div class="grid">' +
-      '<button class="sub" id="dig" disabled>深掘りを出す</button>' +
       '<button class="sub" id="vis">カードを出す</button>' +
       '<button class="sub" id="closer">締めの1問</button>' +
       '<button class="sub" id="reset">リセット</button>' +
@@ -357,7 +340,7 @@
       '<div class="sec"><p>カードのテーマ</p><div class="chips" id="trow"></div></div>' +
       '<div class="sec"><p>今日出た問い</p><ul class="hist" id="hist"></ul></div>' +
       '<div class="sec"><div class="chips"><button class="chip" id="edit">デッキを編集</button></div></div>' +
-      '<p class="keys">スペース＝引く　　D＝深掘り　　H＝カードの表示切替</p>';
+      '<p class="keys">スペース＝引く　　H＝カードの表示切替</p>';
     root.appendChild(wrap);
     var $ = function (id) { return wrap.querySelector("#" + id); };
 
@@ -410,11 +393,10 @@
       if (it) {
         now.appendChild(el("div", "nmeta", "No." + pad(it.n) + "　" + it.s + "　" + it.c + "　重さ" + it.w + (it.p ? "　★予想" : "")));
         now.appendChild(el("div", "ntext", it.q));
+        if (it.d) now.appendChild(el("div", "nnote", "深掘りの例：" + it.d));
       } else {
         now.appendChild(el("p", "nempty", ready ? "まだ引いていません。" : "デッキを読み込んでいます…"));
       }
-      $("dig").disabled = !(it && it.d) || st.dig;
-      $("dig").textContent = !it ? "深掘りを出す" : (!it.d ? "深掘りなし" : (st.dig ? "深掘り表示中" : "深掘りを出す"));
       $("vis").textContent = st.visible ? "カードを隠す" : "カードを出す";
       $("vis").classList.toggle("live", st.visible);
       $("vis").disabled = !it;
@@ -568,10 +550,6 @@
 
     /* ---- ボタン ---- */
     $("spin").addEventListener("click", function () { if (ready) draw(pool()); });
-    $("dig").addEventListener("click", function () {
-      var it = BYID[st.qid];
-      if (it && it.d && !st.dig) { st.dig = true; push(false); }
-    });
     $("vis").addEventListener("click", function () {
       if (!st.qid) return;
       st.visible = !st.visible; st.idle = false; push(false);
@@ -610,7 +588,6 @@
       var tag = (e.target && e.target.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.code === "Space") { e.preventDefault(); if (!$("spin").disabled) $("spin").click(); }
-      if (e.key === "d" || e.key === "D") { if (!$("dig").disabled) $("dig").click(); }
       if (e.key === "h" || e.key === "H") { if (!$("vis").disabled) $("vis").click(); }
     });
 
