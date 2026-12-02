@@ -1,0 +1,14 @@
+name: Documentation check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  documentation:
+    uses: AWR0916/ai-development-standard/.github/workflows/reusable-documentation-check.yml@v1.0.0

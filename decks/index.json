@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "decks": [
+    {
+      "id": "standard",
+      "file": "standard.json",
+      "title": "人間性デッキ（標準）",
+      "default": true
+    },
+    {
+      "id": "minase",
+      "file": "minase.json",
+      "title": "水瀬奏咲さんコラボ（マシュマロ）",
+      "default": false
+    }
+  ]
+}
