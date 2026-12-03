@@ -173,7 +173,8 @@ body.control .ctl{max-width:none;padding:0;}
 .big:hover{background:var(--ui-ac-hover);}
 .big:disabled{background:var(--ui-face);color:var(--ui-sub);cursor:not-allowed;}
 
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px;}
+body.solo .grid{grid-template-columns:repeat(4,1fr);}
 .sub{background:transparent;color:var(--ui-ink);border:1px solid var(--ui-line);font-size:14px;padding:8px;}
 .sub:hover{border-color:var(--ui-sub);}
 .sub.live{background:var(--ui-ink);color:var(--ui-bg);border-color:var(--ui-ink);}

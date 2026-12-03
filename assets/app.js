@@ -325,6 +325,7 @@
       '<div class="grid">' +
       '<button class="sub" id="vis">カードを出す</button>' +
       '<button class="sub" id="closer">締めの1問</button>' +
+      '<button class="sub" id="undo" disabled>直前の1問を取り消す</button>' +
       '<button class="sub" id="reset">リセット</button>' +
       '</div>' +
       '<p class="cnt" id="cnt"></p>' +
@@ -395,12 +396,13 @@
         now.appendChild(el("div", "ntext", it.q));
         if (it.d) now.appendChild(el("div", "nnote", "深掘りの例：" + it.d));
       } else {
-        now.appendChild(el("p", "nempty", ready ? "まだ引いていません。" : "デッキを読み込んでいます…"));
+        now.appendChild(el("p", "nempty", !ready ? "デッキを読み込んでいます…" : (usedCount() ? "いまカードは出ていません。" : "まだ引いていません。")));
       }
       $("vis").textContent = st.visible ? "カードを隠す" : "カードを出す";
       $("vis").classList.toggle("live", st.visible);
       $("vis").disabled = !it;
       $("closer").disabled = !ready;
+      $("undo").disabled = Object.keys(used).length === 0;
       var left = ready ? pool().length : 0;
       $("cnt").textContent = ready ? "残り " + left + " 問／全" + POOL_SIZE + "問　（済 " + usedCount() + "）" : "";
       $("spin").disabled = left === 0;
@@ -559,6 +561,18 @@
       var all = DECK.filter(function (x) { return x.w === "締"; });
       var left = all.filter(function (x) { return !used[x.id]; });
       draw(left.length ? left : all);
+    });
+    // 最後に引いた問いを「引かなかったこと」にする。履歴から消え、再び抽選の対象に戻る。
+    // 続けて押すと、さらに1つ前の問いを取り消す。
+    $("undo").addEventListener("click", function () {
+      var order = Object.keys(used);
+      if (!order.length) return;
+      var last = order[order.length - 1];
+      delete used[last];
+      if (st.qid === last) { st.qid = null; st.visible = false; }
+      st.used = Object.keys(used);
+      renderHist();
+      push(false);
     });
     $("reset").addEventListener("click", function () {
       used = {}; st.qid = null; st.dig = false; st.visible = false; st.idle = !remote;
