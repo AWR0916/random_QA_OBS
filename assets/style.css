@@ -147,22 +147,22 @@ body.solo.t-retro .stage{background:#008080;border-radius:0;}
 /* ============ パステル（ポップ） ============
  * 決めごと（このテーマだけ）
  *   形          全色共通。色違いは下の「パステルの色違い」で色と柄だけを上書きする
- *   面の色      枠 #FDE7EF（淡いピンクの水玉、枠幅 24px）、中身 #FFFFFF、文字 #4A3848
+ *   面の色      枠 #FDE7EF（淡いピンクの水玉、枠幅 8px）、中身 #FFFFFF、文字 #4A3848
  *   強い色      ピンク #B3355E の1色。★予想とリスナー札に使う
  *   文字の濃さ  札と★予想は、枠の色の上でも白の上でもコントラスト比 4.5 以上
  *   書体        Zen Maru Gothic の1書体
- *   角丸        外 24px、内 16px（このテーマの個性として大きめ）
- *   影          使わない。配信画面の上では白い縁で浮かせる
+ *   角丸        外 16px、内 8px
+ *   影          使わない。配信画面の上では白い縁（4px）で浮かせる
  */
 body.t-pastel{--card-ink:#4A3848;--card-sub:#8E7A8A;--card-line:#F2DCE6;--card-ac:#B3355E;
   --pastel-frame:#FDE7EF;--pastel-dot:#F3B6CB;--pastel-lav:#EEE8FA;--pastel-lav-ink:#6A5A8C;
   --maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN",var(--font);}
-.t-pastel .card{font-family:var(--maru);border:none;border-radius:24px;padding:24px;
+.t-pastel .card{font-family:var(--maru);border:none;border-radius:16px;padding:8px;
   background-color:var(--pastel-frame);
-  background-image:var(--pastel-pattern,radial-gradient(var(--pastel-dot) 3px,transparent 3.5px));
-  background-size:var(--pastel-pattern-size,24px 24px);
-  box-shadow:0 0 0 8px rgba(255,255,255,.85);}
-.t-pastel .winbody{background:#fff;border-radius:16px;padding:40px 48px;min-height:256px;display:flex;flex-direction:column;justify-content:center;}
+  background-image:var(--pastel-pattern,radial-gradient(var(--pastel-dot) 1.5px,transparent 2px));
+  background-size:var(--pastel-pattern-size,8px 8px);
+  box-shadow:0 0 0 4px rgba(255,255,255,.85);}
+.t-pastel .winbody{background:#fff;border-radius:8px;padding:40px 48px;min-height:256px;display:flex;flex-direction:column;justify-content:center;}
 .t-pastel .head{font-weight:700;letter-spacing:.04em;}
 .t-pastel .head .cat{background:var(--pastel-lav);color:var(--pastel-lav-ink);padding:4px 16px;border-radius:999px;}
 .t-pastel .head .src{border:none;padding:4px 16px;border-radius:999px;background:var(--pastel-frame);color:var(--card-ac);}
@@ -178,20 +178,17 @@ body.solo.t-pastel .stage{background:var(--pastel-stage,#F6EEF4);}
  */
 body.t-pastel-mint{--card-ink:#2F4A44;--card-sub:#6E8580;--card-line:#CDEBDF;--card-ac:#1F7560;
   --pastel-frame:#DDF4EC;--pastel-lav:#E6F0FA;--pastel-lav-ink:#3F5A7E;--pastel-stage:#E9F3EF;
-  --pastel-pattern:repeating-linear-gradient(45deg,#C3EBDD 0 8px,transparent 8px 16px);--pastel-pattern-size:auto;}
+  --pastel-pattern:repeating-linear-gradient(45deg,#B5E5D3 0 3px,transparent 3px 6px);--pastel-pattern-size:auto;}
 body.t-pastel-lavender{--card-ink:#43395E;--card-sub:#857C99;--card-line:#DED6F4;--card-ac:#6545B0;
   --pastel-frame:#ECE6FA;--pastel-lav:#FDE7EF;--pastel-lav-ink:#9A3A60;--pastel-stage:#EFECF6;
   --pastel-pattern:linear-gradient(90deg,rgba(190,174,236,.45) 50%,transparent 50%),linear-gradient(rgba(190,174,236,.45) 50%,transparent 50%);
-  --pastel-pattern-size:24px 24px;}
+  --pastel-pattern-size:8px 8px;}
 body.t-pastel-sky{--card-ink:#2D4157;--card-sub:#71818F;--card-line:#CFE4F5;--card-ac:#1F68A6;
   --pastel-frame:#E1F0FB;--pastel-dot:#A6D0F0;--pastel-lav:#FFF3CF;--pastel-lav-ink:#7A5A0A;--pastel-stage:#EAF1F7;}
 body.t-pastel-peach{--card-ink:#4E3A30;--card-sub:#8C776C;--card-line:#F8DCCB;--card-ac:#A3461F;
   --pastel-frame:#FFE9DC;--pastel-lav:#E3F4EE;--pastel-lav-ink:#276B57;--pastel-stage:#F7EEE8;
   --pastel-pattern:linear-gradient(#FBD3BD 1px,transparent 1px),linear-gradient(90deg,#FBD3BD 1px,transparent 1px);
   --pastel-pattern-size:8px 8px;}
-/* ピーチだけ枠を細く（方眼 8px、白い縁 4px） */
-body.t-pastel-peach .card{padding:8px;border-radius:16px;box-shadow:0 0 0 4px rgba(255,255,255,.85);}
-body.t-pastel-peach .winbody{border-radius:8px;}
 
 /* ============ ゴールド（ラグジュアリー） ============
  * 決めごと（このテーマだけ）
