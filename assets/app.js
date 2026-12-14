@@ -127,13 +127,17 @@
       });
   }
 
-  var THEMES = [["retro", "レトロ"], ["clear", "白"], ["night", "黒"], ["pastel", "パステル"], ["gold", "ゴールド"], ["magazine", "雑誌"]];
+  var THEMES = [["retro", "レトロ"], ["clear", "白"], ["night", "黒"], ["pastel", "パステル ピンク"], ["pastel-mint", "パステル ミント"], ["pastel-lavender", "パステル ラベンダー"], ["pastel-sky", "パステル そら"], ["pastel-peach", "パステル ピーチ"], ["gold", "ゴールド"], ["magazine", "雑誌"]];
   var THEME_IDS = THEMES.map(function (t) { return t[0]; });
   function themeOf(t) { return THEME_IDS.indexOf(t) >= 0 ? t : "retro"; }
   function setTheme(t) {
     var b = document.body;
     THEME_IDS.forEach(function (id) { b.classList.remove("t-" + id); });
-    b.classList.add("t-" + themeOf(t));
+    b.classList.remove("t-pastel");
+    var id = themeOf(t);
+    b.classList.add("t-" + id);
+    // パステルの色違いは、共通の形（t-pastel）に色だけを上書きする
+    if (id.indexOf("pastel-") === 0) b.classList.add("t-pastel");
   }
 
   /* ============================================================
