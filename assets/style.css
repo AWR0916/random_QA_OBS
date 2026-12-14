@@ -188,7 +188,10 @@ body.t-pastel-sky{--card-ink:#2D4157;--card-sub:#71818F;--card-line:#CFE4F5;--ca
 body.t-pastel-peach{--card-ink:#4E3A30;--card-sub:#8C776C;--card-line:#F8DCCB;--card-ac:#A3461F;
   --pastel-frame:#FFE9DC;--pastel-lav:#E3F4EE;--pastel-lav-ink:#276B57;--pastel-stage:#F7EEE8;
   --pastel-pattern:linear-gradient(#FBD3BD 1px,transparent 1px),linear-gradient(90deg,#FBD3BD 1px,transparent 1px);
-  --pastel-pattern-size:16px 16px;}
+  --pastel-pattern-size:8px 8px;}
+/* ピーチだけ枠を細く（方眼 8px、白い縁 4px） */
+body.t-pastel-peach .card{padding:8px;border-radius:16px;box-shadow:0 0 0 4px rgba(255,255,255,.85);}
+body.t-pastel-peach .winbody{border-radius:8px;}
 
 /* ============ ゴールド（ラグジュアリー） ============
  * 決めごと（このテーマだけ）
