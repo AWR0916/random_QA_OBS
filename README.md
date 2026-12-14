@@ -83,7 +83,7 @@ Pull Request と `main` への push では、GitHub Actions がデッキ検証�
 | `index.html` | 入口。画面は URL の `mode` で切り替える |
 | `assets/app.js` | 画面と抽選の処理 |
 | `assets/deck-schema.js` | デッキ形式の検証（ブラウザと検査スクリプトで共通） |
-| `assets/style.css` | 表示スタイル（レトロ／白／黒の3テーマ）。決めごとはファイル冒頭と各テーマの先頭に記載 |
+| `assets/style.css` | 表示スタイル（レトロ／白／黒／パステル／ゴールド／雑誌の6テーマ）。決めごとはファイル冒頭と各テーマの先頭に記載 |
 | `decks/` | 質問デッキ。`index.json` が一覧 |
 | `tools/validate-decks.mjs` | デッキ検証スクリプト |
 | `tests/` | 単体テスト |

@@ -127,12 +127,12 @@
       });
   }
 
-  var THEMES = [["retro", "レトロ"], ["clear", "白"], ["night", "黒"]];
-  var THEME_IDS = ["retro", "clear", "night"];
+  var THEMES = [["retro", "レトロ"], ["clear", "白"], ["night", "黒"], ["pastel", "パステル"], ["gold", "ゴールド"], ["magazine", "雑誌"]];
+  var THEME_IDS = THEMES.map(function (t) { return t[0]; });
   function themeOf(t) { return THEME_IDS.indexOf(t) >= 0 ? t : "retro"; }
   function setTheme(t) {
     var b = document.body;
-    b.classList.remove("t-retro", "t-clear", "t-night");
+    THEME_IDS.forEach(function (id) { b.classList.remove("t-" + id); });
     b.classList.add("t-" + themeOf(t));
   }
 

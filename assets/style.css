@@ -74,6 +74,8 @@ body.solo.t-night .stage{background:#3A3E44;}
   .q{font-size:24px;}
   .q.idle{font-size:16px;}
   .head{font-size:14px;}
+  .t-pastel .winbody,.t-gold .winbody{padding:24px;}
+  .t-magazine .card{padding:24px;}
 }
 @media (prefers-reduced-motion:reduce){ .card{transition:none;transform:none;} }
 
@@ -141,6 +143,69 @@ body.solo.t-retro .stage{background:#008080;border-radius:0;}
   .t-retro .q{font-size:24px;}
   .t-retro .pane-fmt,.t-retro .pane-left{width:auto;}
 }
+
+/* ============ パステル（ポップ） ============
+ * 決めごと（このテーマだけ）
+ *   面の色      枠 #FDE7EF（淡いピンクの水玉）、中身 #FFFFFF、文字 #4A3848
+ *   強い色      ピンク #D9577F の1色。★予想とリスナー札に使う
+ *   書体        Zen Maru Gothic の1書体
+ *   角丸        外 24px、内 16px（このテーマの個性として大きめ）
+ *   影          使わない。配信画面の上では白い縁で浮かせる
+ */
+body.t-pastel{--card-ink:#4A3848;--card-sub:#8E7A8A;--card-line:#F2DCE6;--card-ac:#D9577F;
+  --pastel-frame:#FDE7EF;--pastel-dot:#F8CBDB;--pastel-lav:#EEE8FA;--pastel-lav-ink:#6A5A8C;
+  --maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN",var(--font);}
+.t-pastel .card{font-family:var(--maru);border:none;border-radius:24px;padding:16px;
+  background-color:var(--pastel-frame);
+  background-image:radial-gradient(var(--pastel-dot) 2px,transparent 2px);background-size:24px 24px;
+  box-shadow:0 0 0 8px rgba(255,255,255,.85);}
+.t-pastel .winbody{background:#fff;border-radius:16px;padding:40px 48px;min-height:256px;display:flex;flex-direction:column;justify-content:center;}
+.t-pastel .head{font-weight:700;letter-spacing:.04em;}
+.t-pastel .head .cat{background:var(--pastel-lav);color:var(--pastel-lav-ink);padding:4px 16px;border-radius:999px;}
+.t-pastel .head .src{border:none;padding:4px 16px;border-radius:999px;background:var(--pastel-frame);color:var(--card-ac);}
+.t-pastel .q{font-family:var(--maru);font-weight:700;line-height:1.45;}
+.t-pastel .q.idle{font-weight:500;}
+body.solo.t-pastel .stage{background:#F6EEF4;}
+
+/* ============ ゴールド（ラグジュアリー） ============
+ * 決めごと（このテーマだけ）
+ *   面の色      生成り #FBF8F2、文字 #221D17
+ *   強い色      金 #9C7A3C の1色。二重の細枠、見出し、★予想に使う
+ *   書体        質問文は Shippori Mincho、見出しは共通のゴシック
+ *   配置        すべて中央揃え
+ *   角丸        使わない。影は共通の色なし1種類
+ */
+body.t-gold{--card-bg:#FBF8F2;--card-ink:#221D17;--card-sub:#8A7A63;--card-line:#D9C9A8;--card-ac:#9C7A3C;
+  --serif:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;}
+.t-gold .card{border-radius:0;border:1px solid var(--card-ac);padding:8px;}
+.t-gold .winbody{border:1px solid var(--card-ac);padding:48px 64px;text-align:center;min-height:320px;display:flex;flex-direction:column;justify-content:center;}
+.t-gold .head{justify-content:center;gap:8px 32px;letter-spacing:.2em;color:var(--card-ac);}
+.t-gold .head .cat{color:var(--card-ac);}
+.t-gold .head .src{border:none;padding:0;color:var(--card-sub);}
+.t-gold .head .src::before{content:"―　";}
+.t-gold .head .src::after{content:"　―";}
+.t-gold .head .badge{margin-left:0;}
+.t-gold .q{font-family:var(--serif);font-weight:500;line-height:1.55;letter-spacing:.06em;}
+.t-gold .q::before{content:"";display:block;width:48px;height:1px;background:var(--card-ac);margin:0 auto 32px;}
+.t-gold .q.idle::before{display:none;}
+body.solo.t-gold .stage{background:#E9E3D7;}
+
+/* ============ 雑誌（スタイリッシュ） ============
+ * 決めごと（このテーマだけ）
+ *   面の色      紙 #F4F2EE、文字 #141414
+ *   強い色      朱 #C9402A の1色。見出しの前の短い線と★予想に使う
+ *   罫線        上に太罫 8px、質問文の下に細罫 1px（どちらも墨色）
+ *   書体        共通のゴシックを太字で。質問文は行間を詰めて誌面の見出しのように
+ *   角丸        使わない
+ */
+body.t-magazine{--card-bg:#F4F2EE;--card-ink:#141414;--card-sub:#6E6A64;--card-line:#141414;--card-ac:#C9402A;}
+.t-magazine .card{border:none;border-radius:0;border-top:8px solid var(--card-ink);padding:32px 64px 48px;}
+.t-magazine .head{color:var(--card-ink);font-weight:700;letter-spacing:.12em;}
+.t-magazine .head .cat::before{content:"";display:inline-block;width:24px;height:4px;background:var(--card-ac);vertical-align:middle;margin-right:16px;position:relative;top:-2px;}
+.t-magazine .head .src{border:none;padding:0;color:var(--card-sub);font-weight:400;}
+.t-magazine .q{margin-top:32px;font-weight:700;line-height:1.35;letter-spacing:0;padding-bottom:32px;border-bottom:1px solid var(--card-ink);min-height:184px;}
+.t-magazine .q.idle{border-bottom:none;padding-bottom:0;font-weight:400;}
+body.solo.t-magazine .stage{background:#D8D4CC;}
 
 /* ============ 操作卓 ============ */
 body.solo,body.control,body.edit{background:var(--ui-bg);color:var(--ui-ink);}
