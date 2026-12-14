@@ -12,7 +12,6 @@
 4. 「Actions」でデッキ検査と文書検査が成功していることを確認する。
 5. 数分後に表示される公開URLを、下の表のとおり OBS に登録する。
 
-
 ## 使い方
 
 公開URLは `https://awr0916.github.io/random_QA_OBS/` です（GitHub Pages を有効にした後）。
